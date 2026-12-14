@@ -102,6 +102,8 @@ class DependencySecurity(unittest.TestCase):
         self.assertTrue(found)
         for key in found:
             with self.subTest(path=key):
+                self.assertTrue(packages[key]["resolved"].startswith(
+                    "https://registry.npmjs.org/brace-expansion/-/"))
                 resolved = version(packages[key]["version"])
                 self.assertGreaterEqual(resolved, floors.get(resolved[0], (6,)))
 
