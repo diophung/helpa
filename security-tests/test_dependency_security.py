@@ -95,6 +95,16 @@ class DependencySecurity(unittest.TestCase):
         for value in values:
             self.assertGreaterEqual(version(value), version("1.2.2"))
 
+    def test_nested_brace_expansion(self):
+        packages = json.loads((ROOT / "package-lock.json").read_text())["packages"]
+        floors = {1: (1, 1, 21), 2: (2, 1, 7), 3: (3, 0, 9), 4: (5, 0, 12), 5: (5, 0, 12)}
+        found = [key for key in packages if key.endswith("/brace-expansion")]
+        self.assertTrue(found)
+        for key in found:
+            with self.subTest(path=key):
+                resolved = version(packages[key]["version"])
+                self.assertGreaterEqual(resolved, floors.get(resolved[0], (6,)))
+
 
 if __name__ == "__main__":
     unittest.main()
